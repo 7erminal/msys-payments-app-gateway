@@ -33,8 +33,8 @@ func main() {
 	beego.InsertFilter("*", beego.BeforeRouter, cors.Allow(&cors.Options{
 		AllowOrigins:     []string{"https://schools.msysconsultgh.com", "https://app.msysconsultgh.com"},
 		AllowMethods:     []string{"GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"},
-		AllowHeaders:     []string{"Origin", "Content-Type", "Authorization", "X-Requested-With", "X-Application-Code"},
-		ExposeHeaders:    []string{"Content-Length"},
+		AllowHeaders:     []string{"Origin", "Content-Type", "Authorization", "X-Requested-With", "X-Application-Code", "X-Session-Id", "X-Trace-Id", "X-Request-Id"},
+		ExposeHeaders:    []string{"Content-Length", "X-Trace-Id", "X-Request-Id"},
 		AllowCredentials: true,
 	}))
 	beego.Run()

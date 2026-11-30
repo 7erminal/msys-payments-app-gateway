@@ -10,6 +10,8 @@ import (
 	"github.com/beego/beego/v2/server/web/context"
 )
 
+const corsAllowedHeaders = "Origin, Content-Type, X-Requested-With, Authorization, X-Application-Code, X-Session-Id, X-Trace-Id, X-Request-Id"
+
 // Middleware to check authorization token
 func AuthMiddleware(ctx *context.Context) {
 	// Get the authorization token from the request header
@@ -20,7 +22,7 @@ func AuthMiddleware(ctx *context.Context) {
 		logs.Info("AuthMiddleware: OPTIONS request detected, bypassing authentication")
 		ctx.Output.Header("Access-Control-Allow-Origin", ctx.Input.Header("Origin"))
 		ctx.Output.Header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
-		ctx.Output.Header("Access-Control-Allow-Headers", "Origin, Content-Type, X-Requested-With, Authorization")
+		ctx.Output.Header("Access-Control-Allow-Headers", corsAllowedHeaders)
 		ctx.Output.Header("Access-Control-Allow-Credentials", "true")
 		ctx.Output.SetStatus(204) // No Content
 		// ctx.StopRun()             // Stop further processing
@@ -30,7 +32,7 @@ func AuthMiddleware(ctx *context.Context) {
 	// Add CORS headers
 	ctx.Output.Header("Access-Control-Allow-Origin", ctx.Input.Header("Origin"))
 	ctx.Output.Header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
-	ctx.Output.Header("Access-Control-Allow-Headers", "Origin, Content-Type, X-Requested-With, Authorization")
+	ctx.Output.Header("Access-Control-Allow-Headers", corsAllowedHeaders)
 	ctx.Output.Header("Access-Control-Allow-Credentials", "true")
 
 	authorization := ctx.Input.Header("Authorization")
@@ -76,7 +78,7 @@ func UserAuthMiddleware(ctx *context.Context) {
 		logs.Info("AuthMiddleware: OPTIONS request detected, bypassing authentication")
 		ctx.Output.Header("Access-Control-Allow-Origin", ctx.Input.Header("Origin"))
 		ctx.Output.Header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
-		ctx.Output.Header("Access-Control-Allow-Headers", "Origin, Content-Type, X-Requested-With, Authorization")
+		ctx.Output.Header("Access-Control-Allow-Headers", corsAllowedHeaders)
 		ctx.Output.Header("Access-Control-Allow-Credentials", "true")
 		ctx.Output.SetStatus(204) // No Content
 		// ctx.StopRun()             // Stop further processing
@@ -86,7 +88,7 @@ func UserAuthMiddleware(ctx *context.Context) {
 	// Add CORS headers
 	ctx.Output.Header("Access-Control-Allow-Origin", ctx.Input.Header("Origin"))
 	ctx.Output.Header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
-	ctx.Output.Header("Access-Control-Allow-Headers", "Origin, Content-Type, X-Requested-With, Authorization")
+	ctx.Output.Header("Access-Control-Allow-Headers", corsAllowedHeaders)
 	ctx.Output.Header("Access-Control-Allow-Credentials", "true")
 
 	authorization := ctx.Input.Header("Authorization")
