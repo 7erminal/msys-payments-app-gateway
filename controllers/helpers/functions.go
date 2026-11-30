@@ -1066,12 +1066,14 @@ func MakePaymentMain(c *beego.Controller, req requests.PaymentRequestApiRequestD
 			statusMessage = "Error getting client: " + err.Error()
 		} else {
 
+			custIdStr := fmt.Sprintf("%d", regCustResp.Customer.CustomerId)
+
 			requestMoney := requests.RequestMoneyApiRequestDTO{
-				InitiatedBy:     regCustResp.Customer.CustomerId,
+				InitiatedBy:     custIdStr,
 				Amount:          req.Amount,
 				Service:         req.Service,
-				Sender:          regCustResp.Customer.CustomerId,
-				Reciever:        1,
+				Sender:          custIdStr,
+				Reciever:        "1",
 				PhoneNumber:     destinationPhoneNumber,
 				CustomerName:    regCustResp.Customer.FullName,
 				CustomerMsisdn:  regCustResp.Customer.PhoneNumber,
@@ -1179,12 +1181,14 @@ func RequestPaymentMain(c *beego.Controller, req requests.PaymentRequestApiReque
 			statusMessage = "Error getting client: " + err.Error()
 		} else {
 
+			custIdStr := fmt.Sprintf("%d", regCustResp.Customer.CustomerId)
+
 			requestMoney := requests.RequestMoneyApiRequestDTO{
-				InitiatedBy:         regCustResp.Customer.CustomerId,
+				InitiatedBy:         custIdStr,
 				Amount:              req.Amount,
 				Service:             req.Service,
-				Sender:              regCustResp.Customer.CustomerId,
-				Reciever:            1,
+				Sender:              custIdStr,
+				Reciever:            "1",
 				PhoneNumber:         destinationPhoneNumber,
 				CustomerName:        regCustResp.Customer.FullName,
 				CustomerMsisdn:      regCustResp.Customer.PhoneNumber,
@@ -1238,6 +1242,7 @@ func RequestPaymentMain(c *beego.Controller, req requests.PaymentRequestApiReque
 
 func PaymentRequestMoney(c *beego.Controller, req requests.RequestMoneyApiRequestDTO) (resp responses.PaymentApiResponseDTO, err error) {
 	logs.Info("Requesting Money ", req.Amount, " from ", req.InitiatedBy)
+
 	requestPayment := requests.MakePaymentApiRequestDTO{
 		InitiatedBy:         req.InitiatedBy,
 		Amount:              req.Amount,

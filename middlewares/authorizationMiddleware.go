@@ -60,7 +60,6 @@ func AuthMiddleware(ctx *context.Context) {
 			ctx.Output.JSON(map[string]string{"error": "You are not authorized to access this resource"}, false, false)
 			return
 		}
-
 	} else {
 		ctx.Output.SetStatus(401)
 		ctx.Output.JSON(map[string]string{"error": "Invalid authorization token"}, false, false)

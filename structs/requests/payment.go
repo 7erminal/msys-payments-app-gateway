@@ -4,8 +4,8 @@ type PaymentApiRequestDTO struct {
 	InitiatedBy     int64
 	Amount          float32
 	Service         int64
-	Sender          int64
-	Reciever        int64
+	Sender          string
+	Reciever        string
 	PaymentMethod   int64
 	TransactionId   int64
 	PaymentProofUrl string
@@ -14,11 +14,11 @@ type PaymentApiRequestDTO struct {
 }
 
 type RequestMoneyApiRequestDTO struct {
-	InitiatedBy         int64
+	InitiatedBy         string
 	Amount              float64
 	Service             string
-	Sender              int64
-	Reciever            int64
+	Sender              string
+	Reciever            string
 	PhoneNumber         string
 	CustomerName        string
 	CustomerMsisdn      string
@@ -40,12 +40,12 @@ type RequestMoneyApiRequestDTO struct {
 }
 
 type MakePaymentApiRequestDTO struct {
-	InitiatedBy         int64
+	InitiatedBy         string
 	Amount              float64
 	Service             string
 	ServiceCode         string
-	Sender              int64
-	Reciever            int64
+	Sender              string
+	Reciever            string
 	SenderAccount       string
 	ReceiverAccount     string
 	Currency            string
