@@ -306,6 +306,7 @@ func (c *Auth_requestsController) Register() {
 		logs.Info("Mobile Number: ", req.MobileNumber)
 		logs.Info("First Name: ", req.FirstName)
 		logs.Info("Last Name: ", req.LastName)
+
 		registerRequest := requests.AddCustomer{
 			PhoneNumber:  req.MobileNumber,
 			Name:         req.LastName + " " + req.FirstName,
@@ -319,6 +320,7 @@ func (c *Auth_requestsController) Register() {
 			Branch:       "1",
 			Dob:          dob,
 			Status:       "Pending",
+			SourceSystem: sourceSystem,
 		}
 
 		logs.Info("Formatted request for Register: ", registerRequest)

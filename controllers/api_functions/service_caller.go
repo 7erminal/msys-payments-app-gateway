@@ -296,6 +296,9 @@ func RefreshCustomerToken(c *beego.Controller, req requests.RefreshTokenApiReque
 
 func Register(c *beego.Controller, req requests.AddCustomer) (resp responses.CustomerResponseDTO) {
 	host, _ := beego.AppConfig.String("customerBaseUrl")
+	if req.SourceSystem == "USSD" {
+		host, _ = beego.AppConfig.String("ussdCustomerBaseUrl")
+	}
 
 	logs.Info("Sending name ", req.Name)
 

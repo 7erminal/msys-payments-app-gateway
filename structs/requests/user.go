@@ -83,6 +83,7 @@ type RegisterRequest struct {
 	Password     string `validate:"required"`
 	Dob          string `validate:"required"`
 	Username     string `validate:"required"`
+	IsPin        bool   `default:"false"`
 }
 
 type RegisterApiRequest struct {
@@ -205,6 +206,7 @@ type AddCustomer struct {
 	Branch       string
 	Dob          string
 	Status       string
+	SourceSystem string
 }
 
 type ResetPinRequest struct {
